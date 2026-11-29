@@ -1,2 +1,5 @@
+
 User-agent: *
-Sitemap: https://www.protonmist.com/sitemap.xml
+Allow: /
+
+Sitemap: https://protonmist.com/sitemap.xml
