@@ -1,33 +1,61 @@
+
+
+
 'use client';
 
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
+
 import '../styles/Navbar.css';
 
 export default function Navbar() {
   const [searchQuery, setSearchQuery] = useState('');
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
   const router = useRouter();
+  const pathname = usePathname();
+
+
+  const toggleSidebar = () => {
+    setSidebarOpen(prev => !prev);
+  };
+
+  const closeSidebar = () => {
+    setSidebarOpen(false);
+  };
 
   const handleSearch = (e) => {
     e.preventDefault();
+
     if (searchQuery.trim() !== '') {
-      router.push(`/search/${encodeURIComponent(searchQuery.trim())}`);
+      closeSidebar();
+
+      router.push(
+        `/search/${encodeURIComponent(searchQuery.trim())}`
+      );
     }
   };
 
-  const toggleSidebar = () => {
-    setSidebarOpen(!sidebarOpen);
-  };
+  
 
   return (
     <>
       <nav className="navbar">
+
         <div className="navbar__logo navbar-item">
           <Link href="/">
-            <img src="/protonmist-logo.png" alt="" className="navbar-large-logo" />
-            <img src="/protonmist-icon.png" alt="" className="navbar-small-logo" />
+            <img
+              src="/protonmist-logo.png"
+              alt="ProtonMist"
+              className="navbar-large-logo"
+            />
+
+            <img
+              src="/protonmist-icon.png"
+              alt="ProtonMist"
+              className="navbar-small-logo"
+            />
           </Link>
         </div>
 
@@ -39,26 +67,52 @@ export default function Navbar() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
+
             <button type="submit">
-              <img src="/search.svg" alt="" />
+              <img src="/search.svg" alt="Search" />
             </button>
           </form>
         </div>
 
-        <div className="navbar__menu-icon" onClick={toggleSidebar}>
-          <img src="/menu-icon.svg" alt="menu" />
-        </div>
+        <button
+          type="button"
+          className="navbar__menu-icon"
+          onClick={toggleSidebar}
+          aria-label="Open menu"
+          aria-expanded={sidebarOpen}
+        >
+          <img src="/menu-icon.svg" alt="" />
+        </button>
+
       </nav>
 
-      <div className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
-        <div className="sidebar__close-icon" onClick={toggleSidebar}>
-          <img src="/close-icon.svg" alt="close" />
-        </div>
+      {/* Sidebar */}
+      <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
 
-        <Link href="/blogs" onClick={toggleSidebar}>Blogs</Link>
-      </div>
+        <button
+          type="button"
+          className="sidebar__close-icon"
+          onClick={closeSidebar}
+          aria-label="Close menu"
+        >
+          <img src="/close-icon.svg" alt="" />
+        </button>
 
-      {sidebarOpen && <div className="sidebar__overlay" onClick={toggleSidebar}></div>}
+        <Link href="/blogs" onClick={closeSidebar}>
+          Blogs
+        </Link>
+
+        
+
+      </aside>
+
+      {sidebarOpen && (
+        <div
+          className="sidebar__overlay"
+          onClick={closeSidebar}
+        />
+      )}
+
     </>
   );
 }
