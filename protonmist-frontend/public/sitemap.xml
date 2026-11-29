@@ -1,46 +1,132 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://www.protonmist.com/</loc></url>
-<url><loc>https://www.protonmist.com/about</loc></url>
-<url><loc>https://www.protonmist.com/blogs</loc></url>
-<url><loc>https://www.protonmist.com/contact</loc></url>
-<url><loc>https://www.protonmist.com/privacy-policy</loc></url>
-<url><loc>https://www.protonmist.com/terms-and-conditions</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/how-do-solar-panels-generate-electricity</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/why-do-some-people-have-different-eye-colors</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/the-thing-the-russian-spy-device-hidden-inside-a-wall-hanging</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/antimatter-the-most-expensive-substance-in-the-universe</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/the-most-powerful-acid-in-the-world-meet-fluoroantimonic-acid</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/the-science-behind-flying-debunking-myths-and-exploring-the-physics-of-flight</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/how-does-the-human-brain-store-information</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/how-long-can-you-survive-without-sleep</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/why-don-t-birds-get-electrocuted-on-power-lines</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/how-chameleons-see-from-both-eyes-independently</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/why-are-all-planets-round</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/how-websites-fundamentally-work</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/why-is-the-sky-blue</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/mantis-shrimp-the-tiny-boxer-with-a-punch-faster-than-a-bullet</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/what-is-vertical-farming</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/what-happens-to-your-body-in-space-without-a-spacesuit</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/how-long-can-you-survive-without-food-or-water</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/how-a-toaster-works</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/why-do-fingers-and-toes-wrinkle-in-water</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/pistol-shrimp-the-sea-creature-that-shoots-with-sound</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/is-it-possible-to-achieve-an-eidetic-photographic-memory-with-practice</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/scientifically-do-all-humans-have-same-intelligence-at-birth</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/what-is-world-wide-web</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/how-metal-detectors-actually-work</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/it-literally-rains-diamonds-on-uranus-and-neptune-here-s-how-we-know</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/cutting-through-steel-with-water-the-incredible-science-of-waterjet-technology</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/what-exactly-is-human-intelligence-and-iq</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/what-makes-cheetah-the-fastest-animal-on-earth</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/how-captcha-knows-you-are-a-human</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/bottlenose-dolphins-the-smartest-creatures-after-humans</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/megalodon-the-apex-predator-that-ruled-the-ancient-seas</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/how-radar-works-the-science-behind-the-technology</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/what-is-crispr</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/the-zombie-virus-science-behind-the-real-life-mind-control-parasites</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/why-do-we-dream-and-what-do-dreams-really-mean</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/why-do-we-get-goosebumps</loc></url>
-<url><loc>https://www.protonmist.com/blog-standard-post/neuroplasticity-rewiring-your-brain-like-a-computer</loc></url>
+  <url>
+    <loc>https://protonmist.com/</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/about</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/blogs</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/contact</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/privacy-policy</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/terms-and-conditions</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/technology/how-do-solar-panels-generate-electricity</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/biology/why-do-some-people-have-different-eye-colors</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/engineering/the-thing-the-russian-spy-device-hidden-inside-a-wall-hanging</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/physics/antimatter-the-most-expensive-substance-in-the-universe</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/chemistry/the-most-powerful-acid-in-the-world-meet-fluoroantimonic-acid</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/physics/the-science-behind-flying-debunking-myths-and-exploring-the-physics-of-flight</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/biology/how-does-the-human-brain-store-information</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/biology/how-long-can-you-survive-without-sleep</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/physics/why-don-t-birds-get-electrocuted-on-power-lines</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/biology/how-chameleons-see-from-both-eyes-independently</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/physics/why-are-all-planets-round</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/technology/how-websites-fundamentally-work</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/physics/why-is-the-sky-blue</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/biology/mantis-shrimp-the-tiny-boxer-with-a-punch-faster-than-a-bullet</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/biology/what-is-vertical-farming</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/astronomy/what-happens-to-your-body-in-space-without-a-spacesuit</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/biology/how-long-can-you-survive-without-food-or-water</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/how it works/how-a-toaster-works</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/biology/why-do-fingers-and-toes-wrinkle-in-water</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/biology/pistol-shrimp-the-sea-creature-that-shoots-with-sound</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/biology/is-it-possible-to-achieve-an-eidetic-photographic-memory-with-practice</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/biology/scientifically-do-all-humans-have-same-intelligence-at-birth</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/internet/what-is-world-wide-web</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/how it works/how-metal-detectors-actually-work</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/physics/it-literally-rains-diamonds-on-uranus-and-neptune-here-s-how-we-know</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/engineering/cutting-through-steel-with-water-the-incredible-science-of-waterjet-technology</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/biology/what-exactly-is-human-intelligence-and-iq</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/biology/what-makes-cheetah-the-fastest-animal-on-earth</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/engineering/how-captcha-knows-you-are-a-human</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/biology/bottlenose-dolphins-the-smartest-creatures-after-humans</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/biology/megalodon-the-apex-predator-that-ruled-the-ancient-seas</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/how it works/how-radar-works-the-science-behind-the-technology</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/biology/what-is-crispr</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/biology/the-zombie-virus-science-behind-the-real-life-mind-control-parasites</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/biology/why-do-we-dream-and-what-do-dreams-really-mean</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/biology/why-do-we-get-goosebumps</loc>
+  </url>
+  <url>
+    <loc>https://protonmist.com/biology/neuroplasticity-rewiring-your-brain-like-a-computer</loc>
+  </url>
 </urlset>

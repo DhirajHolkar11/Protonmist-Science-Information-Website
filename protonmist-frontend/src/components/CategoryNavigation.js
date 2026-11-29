@@ -12,6 +12,7 @@ export const DEFAULT_CATEGORIES = [
   'Astronomy',
   'Mathematics',
   'Engineering',
+  'How It Works'
 ];
 
 export default function CategoryNavigation({

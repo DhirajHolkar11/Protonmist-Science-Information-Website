@@ -25,6 +25,7 @@ function SearchContent() {
         "slug": slug.current,
         "image": mainImage.asset->url,
         intro,
+        category,
         _type
       }
     `,
@@ -54,7 +55,7 @@ function SearchContent() {
 
   const getDetailsLink = (category, item) => {
     if (category === 'blogs') {
-      return `/blog-standard-post/${item.slug}`;
+      return `/${post.category}/${item.slug}`;
     }
     return '/';
   };

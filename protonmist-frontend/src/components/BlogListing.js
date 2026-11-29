@@ -106,7 +106,7 @@ export default function BlogListing({
           <div className="search-page-item1">
 
             <Link
-              href={`/blog-standard-post/${post.slug}`}
+              href={`/${post.category}/${post.slug}`}
               className="blogs-link"
             >
               {post.image && (
@@ -123,7 +123,7 @@ export default function BlogListing({
           <div className="search-page-item2">
 
             <Link
-              href={`/blog-standard-post/${post.slug}`}
+              href={`/${post.category}/${post.slug}`}
               className="blogs-link"
             >
               <div className="blogs-title">
