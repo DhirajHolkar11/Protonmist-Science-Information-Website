@@ -32,7 +32,7 @@ async function generateSitemap() {
     `${baseUrl}/blogs`,
     `${baseUrl}/contact`,
     `${baseUrl}/privacy-policy`,
-    `${baseUrl}/terma-and-conditions`,
+    `${baseUrl}/terms-and-conditions`,
 
   ];
 
