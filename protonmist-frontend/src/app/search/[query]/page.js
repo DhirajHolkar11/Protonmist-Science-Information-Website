@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useEffect, useState, Suspense } from 'react';
@@ -7,90 +8,136 @@ import { client } from '../../../../sanity.js';
 import '../../../styles/search.css';
 
 function SearchContent() {
-  const { query } = useParams(); // Path-based routing
-  const decodedQuery = decodeURIComponent(query?.toLowerCase() || '');
-  const [selectedCategory, setSelectedCategory] = useState('blogs');
+  const params = useParams();
+
+  const query = params?.query;
+
+  const decodedQuery = Array.isArray(query)
+    ? decodeURIComponent(query[0] || '').toLowerCase()
+    : decodeURIComponent(query || '').toLowerCase();
+
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
+
   const resultsPerPage = 10;
 
-  const queries = {
-    blogs: `
-      *[
-        (
-        _type == "topic") && $query in tags
-      ]{
-        title,
-        "slug": slug.current,
-        "image": mainImage.asset->url,
-        intro,
-        category,
-        _type
-      }
-    `,
-  };
-
   useEffect(() => {
-    if (!decodedQuery) return;
+    if (!decodedQuery) {
+      setResults([]);
+      setLoading(false);
+      return;
+    }
 
-    setLoading(true);
+    let isActive = true;
+
     const fetchResults = async () => {
+      setLoading(true);
+
       try {
-        const fetchedResults = await client.fetch(queries[selectedCategory], {
-          query: decodedQuery,
-        });
-        setResults(fetchedResults);
-        setCurrentPage(1); // Reset to page 1 when new results come
+        const fetchedResults = await client.fetch(
+          `
+          *[
+            _type == "topic" &&
+            (
+              $query in tags ||
+              title match $searchTerm ||
+              intro match $searchTerm
+            )
+          ] | order(_createdAt desc) {
+            _id,
+            title,
+            "slug": slug.current,
+            "image": mainImage.asset->url,
+            intro,
+            category
+          }
+          `,
+          {
+            query: decodedQuery,
+            searchTerm: `*${decodedQuery}*`,
+          }
+        );
+
+        if (isActive) {
+          setResults(fetchedResults || []);
+          setCurrentPage(1);
+        }
       } catch (error) {
         console.error('Error fetching search results:', error);
-        setResults([]);
+
+        if (isActive) {
+          setResults([]);
+        }
       } finally {
-        setLoading(false);
+        if (isActive) {
+          setLoading(false);
+        }
       }
     };
 
     fetchResults();
-  }, [decodedQuery, selectedCategory]);
 
-  const getDetailsLink = (category, item) => {
-    if (category === 'blogs') {
-      return `/${post.category}/${item.slug}`;
+    return () => {
+      isActive = false;
+    };
+  }, [decodedQuery]);
+
+  // Generate article URL using the new category/slug structure
+  const getDetailsLink = (item) => {
+    if (!item.category || !item.slug) {
+      return '/blogs';
     }
-    return '/';
+
+    return `/${item.category.toLowerCase()}/${item.slug}`;
   };
 
   const totalPages = Math.ceil(results.length / resultsPerPage);
+
   const indexOfLast = currentPage * resultsPerPage;
   const indexOfFirst = indexOfLast - resultsPerPage;
+
   const currentResults = results.slice(indexOfFirst, indexOfLast);
 
-  const handlePageChange = (page) => setCurrentPage(page);
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  };
 
   return (
     <div className="search-container">
       <div className="search-results-container">
+
         {loading ? (
-          <p className="search-loading">Loading Post...</p>
+          <p className="search-loading">Searching...</p>
         ) : currentResults.length > 0 ? (
           <>
             {currentResults
-              .filter((item) => item.slug)
+              .filter((item) => item.slug && item.category)
               .map((item) => (
                 <Link
-                  key={`${item._type || selectedCategory}-${item.slug}`}
-                  href={getDetailsLink(selectedCategory, item)}
+                  key={item._id}
+                  href={getDetailsLink(item)}
                   className="search-result-item"
                 >
                   <div className="search-result-image-container">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="search-square-image"
-                    />
+                    {item.image && (
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="search-square-image"
+                      />
+                    )}
                   </div>
+
                   <div className="search-result-content">
-                    <div className="search-result-title">{item.title}</div>
+                    <div className="search-result-title">
+                      {item.title}
+                    </div>
+
                     {item.intro && (
                       <p className="search-result-description">
                         {item.intro.length > 150
@@ -102,23 +149,28 @@ function SearchContent() {
                 </Link>
               ))}
 
-            <div className="pagination-buttons">
-              {Array.from({ length: totalPages }, (_, i) => (
-                <button
-                  key={i + 1}
-                  className={`page-button ${
-                    currentPage === i + 1 ? 'active' : ''
-                  }`}
-                  onClick={() => handlePageChange(i + 1)}
-                >
-                  {i + 1}
-                </button>
-              ))}
-            </div>
+            {totalPages > 1 && (
+              <div className="pagination-buttons">
+                {Array.from({ length: totalPages }, (_, i) => (
+                  <button
+                    key={i + 1}
+                    className={`page-button ${
+                      currentPage === i + 1 ? 'active' : ''
+                    }`}
+                    onClick={() => handlePageChange(i + 1)}
+                  >
+                    {i + 1}
+                  </button>
+                ))}
+              </div>
+            )}
           </>
         ) : (
-          <p className="search-no-results">No results found.</p>
+          <p className="search-no-results">
+            No results found.
+          </p>
         )}
+
       </div>
     </div>
   );
@@ -126,7 +178,13 @@ function SearchContent() {
 
 export default function SearchPage() {
   return (
-    <Suspense fallback={<div className="search-loading">Loading Post...</div>}>
+    <Suspense
+      fallback={
+        <div className="search-loading">
+          Searching...
+        </div>
+      }
+    >
       <SearchContent />
     </Suspense>
   );

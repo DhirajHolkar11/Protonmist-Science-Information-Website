@@ -13,7 +13,7 @@ export default function Banner() {
         priority
       />
       <div className="overlay">
-        <div className="banner-title">Information is Freedom</div>
+        <div className="banner-title">Knowledge is Freedom</div>
         <p className="banner-text">Explore Fascinating Science Facts and Weird Wonders of the World</p>
       </div>
     </div>
